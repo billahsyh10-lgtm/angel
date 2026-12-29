@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<script>
+/* ===== GANTI KATA-KATA DAN GAMBAR DI SINI ===== */
+const CONFIG = {
+  // ---- Ganti tulisan di antara tanda kutip ----
+  judulPembuka: "Hey, my favorite person ❤️",
+  teksPembuka: "Ada sesuatu yang aku buat khusus untuk kamu.",
+  tombolBuka: "Open Your Surprise",
+  pertanyaan: "Do You Love Me?",
+  jawabanIya: "I know it! 🥰 I loveeyouumoree bey",
+  judulAkhir: "I Love You,\nAlways and Forever ❤️",
+  teksAkhir: "Hari ini, besok, dan semua hari setelahnya.",
+  lagu: "",   // contoh: "lagu-kita.mp3" (kosong = melodi kotak musik bawaan)
+  surat: `Angelica Maulida Putrigit in,
+
+Aku mungkin nggak selalu pandai bilang apa yang aku rasakan. Jadi aku tulis di sini, pelan-pelan.
+
+Sejak ada kamu, hari yang biasa jadi punya cerita. Aku suka caramu tertawa, caramu peduli, bahkan caramu ngambek sebentar lalu senyum lagi.
+
+Terima kasih sudah menjadi bagian dari hidupku walau sebentar itu sangat berarti bagi aku.Aku janji akan terus belajar mencintaimu dengan lebih baik.
+
+Kamu adalah doa yg selama ini aku panjatkan.
+
+Dengan seluruh hatiku,
+Arif ❤️`,
+  // Gambar: taruh di folder yang sama. Kalau belum ada, yang tampil emoji (ikon).
+  kenangan: [
+    {foto:"ngajar.jpeg", ikon:"🌷", judul:"Awal kita bertemu", rahasia:"Waktu itu aku menatap mu cukup lama."},
+    {foto:"angel.jpeg", ikon:"☕", judul:"Ngobrol sampai lupa waktu", rahasia:"Sama kamu, satu jam rasanya lima menit."},
+    {foto:"angel1.jpeg", ikon:"🌅", judul:"Cantikkk", rahasia:"Kangen sama perhatian kecil kamuu😔."},
+    {foto:"angel2.jpeg", ikon:"🧸", judul:"My fav pic of u❤️", rahasia:" Kamu selalu cantik."}
+  ],
+  alasan: [
+    ["😊","Senyum kamu yang selalu menghiasi hari-hariku."],
+    ["👂","Kamu selalu mendengarkan apa aja yang aku ceritakan."],
+    ["🤍","Hatimu ."],
+    ["🌱","Bersama kamu aku ingin jadi versi diriku yang lebih baik."],
+    ["😂","Kita bisa tertawa karena hal yang cuma kita yang paham."],
+    ["🏡","Di dekat kamu rasanya nyaman bangatt."]
+  ]
+};
+/* ===== SELESAI, di bawah ini tidak perlu diubah ===== */
+</script>
+<title>Untuk Orang Kesayanganku</title>
+<meta name="claude:search" content="Website hadiah romantis berbentuk love story interaktif dalam bahasa Indonesia. Ada amplop bersegel, surat cinta yang mengetik sendiri, foto polaroid yang bisa dibalik, kartu alasan cinta, musik kotak, pertanyaan Do You Love Me, dan confetti. Bernuansa pink pastel.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fde3e9;--soft:#fff6f8;--paper:#fffdfb;--ink:#4a2233;--red:#c22e4e;--pink:#f4a9bb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#2b1420;--soft:#361a29;--paper:#432334;--ink:#ffe8ee;--red:#ff7d96;--pink:#a84d68}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#2b1420;--soft:#361a29;--paper:#432334;--ink:#ffe8ee;--red:#ff7d96;--pink:#a84d68}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:300 1.08rem/1.75 Fraunces,Georgia,serif;text-align:center;overflow-x:hidden}
+h1,h2{font-weight:500;line-height:1.15}
+h1{font-size:clamp(2.3rem,8vw,4.6rem);font-style:italic;font-weight:400}
+h2{font-size:clamp(1.8rem,6vw,2.8rem);margin-bottom:28px}
+section{min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:72px 20px}
+section:nth-of-type(even){background:var(--soft)}
+#story{display:none}
+[hidden]{display:none!important}
+button{font:500 1.05rem Fraunces,Georgia,serif;cursor:pointer;border:0;color:inherit;background:none}
+button:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.btn{background:#c22e4e;color:#fff;padding:14px 30px;border-radius:40px;box-shadow:0 8px 22px #c22e4e55;transition:transform .25s}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+.ghost{border:2px solid var(--red);color:var(--red);padding:11px 26px;border-radius:40px}
+.seal{width:96px;height:96px;margin:28px;border-radius:47% 53% 50% 50%;background:radial-gradient(circle at 35% 30%,#e65a75,#a81f3f);color:#fff;font-size:2.4rem;display:grid;place-items:center;box-shadow:inset 0 0 0 7px #ffffff26,0 8px 18px #7a132c55;animation:beat 2s infinite}
+@keyframes beat{10%,30%{transform:scale(1.09)}20%,40%{transform:scale(1)}}
+.fall{position:fixed;top:-40px;pointer-events:none;z-index:5;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--x),110vh) rotate(var(--r))}}
+.letter{background:var(--paper) repeating-linear-gradient(transparent 0 33px,#f4a9bb40 33px 34px);width:min(600px,100%);padding:34px 26px;text-align:left;border-radius:4px;box-shadow:0 18px 40px #7a132c22;font:500 1.55rem/34px Caveat,cursive;white-space:pre-wrap;min-height:420px}
+.wall{display:flex;flex-wrap:wrap;gap:34px;justify-content:center;max-width:920px}
+.pola{width:240px;height:308px;perspective:900px;transform:rotate(var(--t))}
+.in{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s}
+.pola.flip .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;background:#fffdfb;color:#4a2233;padding:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 12px 26px #7a132c33;display:flex;flex-direction:column}
+.face:before{content:"";position:absolute;top:-12px;left:35%;width:30%;height:26px;background:#f4a9bbaa;transform:rotate(-4deg)}
+.pic{height:220px;display:grid;place-items:center;font-size:4.5rem;background:var(--c) center/cover}
+.face span:not(.pic){font:700 1.35rem/1.2 Caveat,cursive;margin:auto}
+.back{transform:rotateY(180deg);justify-content:center;padding:24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;width:min(880px,100%)}
+.card{background:var(--paper);padding:26px 18px;border-radius:22px 22px 22px 4px;border:1.5px solid var(--pink);min-height:150px;opacity:0;transform:translateY(24px) scale(.95);transition:.6s}
+.card.on{opacity:1;transform:none}
+.card b{display:block;font-size:2rem}
+.disc{width:190px;height:190px;border-radius:50%;background:repeating-radial-gradient(#3a1a28 0 3px,#4d2737 3px 6px);display:grid;place-items:center;margin-bottom:24px;animation:spin 5s linear infinite paused}
+.disc i{width:74px;height:74px;border-radius:50%;background:var(--pink);display:grid;place-items:center;font-style:normal;font-size:1.8rem}
+.playing .disc{animation-play-state:running}
+@keyframes spin{to{transform:rotate(1turn)}}
+.row{display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:24px}
+#no{transition:transform .25s}
+#answer{max-width:520px;margin-top:26px;font-style:italic;font-size:1.3rem}
+#fab{position:fixed;right:14px;bottom:14px;padding-bottom:env(safe-area-inset-bottom,0px);z-index:6;display:none;width:52px;height:52px;border-radius:50%;background:#c22e4e;color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fall{display:none}}
+</style>
+</head>
+<body>
+<section id="open">
+  <h1>Hey, my favorite person ❤️</h1>
+  <div class="seal" aria-hidden="true">♥</div>
+  <p style="margin-bottom:24px">Ada sesuatu yang aku buat khusus untuk kamu.</p>
+  <button class="btn" id="go">Open Your Surprise</button>
+</section>
+
+<main id="story">
+<section id="s-letter">
+  <h2>Surat kecil untukmu</h2>
+  <div class="letter" id="letter" aria-live="off"></div>
+  <div class="row"><button class="ghost" id="skip">Tampilkan semua</button></div>
+</section>
+<section>
+  <h2>Pic of u</h2>
+  <div class="wall" id="wall"></div>
+  <p style="margin-top:30px">Ketuk fotonya, ada pesan rahasia di baliknya.</p>
+</section>
+<section>
+  <h2>Reasons Why I Love You</h2>
+  <div class="cards" id="cards"></div>
+</section>
+<section id="music">
+  <h2>Lagu kesukaan mu</h2>
+  <div class="disc"><i>♫</i></div>
+  <button class="btn" id="play">▶ Putar musik</button>
+</section>
+<section>
+  <h2>Satu pertanyaan penting…</h2>
+  <button class="btn" id="love">Do You Love Me?</button>
+  <div class="row" id="choices" hidden>
+    <button class="btn" id="yes">Iya, banget!</button>
+    <button class="ghost" id="no">Nggak</button>
+  </div>
+  <p id="answer" role="status"></p>
+</section>
+<section id="end">
+  <h1>I Love You,<br>Always and Forever ❤️</h1>
+  <p style="margin:24px 0">Hari ini, besok, dan semua hari setelahnya.</p>
+  <div class="row"><button class="btn" id="party">Rayakan kita 🎉</button><button class="ghost" id="again">Baca dari awal</button></div>
+</section>
+</main>
+<button id="fab" aria-label="Putar atau jeda musik">♫</button>
+
+<script>
+const set=(q,t)=>{const e=document.querySelector(q);e.textContent=t;e.style.whiteSpace="pre-line"};
+set("#open h1",CONFIG.judulPembuka);
+set("#open p",CONFIG.teksPembuka);
+set("#go",CONFIG.tombolBuka);
+set("#love",CONFIG.pertanyaan);
+set("#end h1",CONFIG.judulAkhir);
+set("#end p",CONFIG.teksAkhir);
+const $=id=>document.getElementById(id);
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function drop(chars,n){
+  if(calm)return;
+  for(let i=0;i<n;i++){
+    const e=document.createElement("span");
+    e.className="fall";
+    const c=chars[Math.random()*chars.length|0];
+    e.textContent=c;
+    e.style.cssText=`left:${Math.random()*96}%;font-size:${12+Math.random()*18}px;color:${["#e0496a","#f48ca5","#ffb3c4","#f2b84b"][i%4]};animation-duration:${4+Math.random()*4}s;animation-delay:${Math.random()*(n>20?1.5:.5)}s;--x:${Math.random()*120-60}px;--r:${Math.random()*540-270}deg`;
+    e.onanimationend=()=>e.remove();
+    document.body.append(e);
+  }
+}
+let rain=setInterval(()=>{if(!document.hidden)drop(["♥"],1)},450);
+
+CONFIG.kenangan.forEach((m,i)=>{
+  const b=document.createElement("button");
+  b.className="pola";
+  b.style.setProperty("--t",(i%2?3:-3)+"deg");
+  b.setAttribute("aria-pressed","false");
+  b.innerHTML=`<span class="in"><span class="face"><span class="pic" style="--c:${["#ffd5de","#ffe6d6","#f3ddf0","#ffdfe8"][i%4]};margin:0">${m.ikon}</span><span>${m.judul}</span></span><span class="face back"><span>${m.rahasia}</span></span></span>`;
+  if(m.foto){
+    const g=new Image(),p=b.querySelector(".pic");
+    g.onload=()=>{p.textContent="";p.style.backgroundImage=`url("${m.foto}")`};
+    g.src=m.foto;
+  }
+  b.onclick=()=>b.setAttribute("aria-pressed",b.classList.toggle("flip"));
+  $("wall").append(b);
+});
+CONFIG.alasan.forEach(([ikon,teks])=>{
+  $("cards").insertAdjacentHTML("beforeend",`<div class="card"><b>${ikon}</b>${teks}</div>`);
+});
+
+let typing,started=false;
+const text=[...CONFIG.surat];
+function type(){
+  if(started)return; started=true;
+  let i=0;
+  if(calm){$("letter").textContent=CONFIG.surat;return}
+  typing=setInterval(()=>{
+    $("letter").textContent+=text[i++];
+    if(i>=text.length)clearInterval(typing);
+  },38);
+}
+$("skip").onclick=()=>{started=true;clearInterval(typing);$("letter").textContent=CONFIG.surat};
+
+let queue=0;
+function watch(){
+  const see=new IntersectionObserver(list=>list.forEach(x=>{
+    if(!x.isIntersecting)return;
+    see.unobserve(x.target);
+    if(x.target.id==="letter")return type();
+    if(x.target.id==="end"){drop(["♥","■","●","▲"],70);return}
+    setTimeout(()=>{x.target.classList.add("on");queue--},queue++*220);
+  }),{threshold:.25});
+  [$("letter"),$("end"),...document.querySelectorAll(".card")].forEach(e=>see.observe(e));
+}
+
+/* Musik: melodi asli, dibuat langsung oleh browser */
+let ctx,loop,playing=false,step=0;
+const song=CONFIG.lagu?new Audio(CONFIG.lagu):null;
+if(song)song.loop=true;
+const notes=[523,659,784,988,880,784,659,0,440,523,659,880,784,659,523,0,349,440,523,698,659,523,440,0,392,494,587,784,698,587,494,0];
+function tone(f,d,v){
+  if(!f)return;
+  const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;
+  o.frequency.value=f;
+  g.gain.setValueAtTime(v,t);
+  g.gain.exponentialRampToValueAtTime(.001,t+d);
+  o.connect(g).connect(ctx.destination);
+  o.start(t);o.stop(t+d);
+}
+function tick(){
+  if(step%8===0)tone([262,220,175,196][step/8|0],2.6,.08);
+  tone(notes[step],1.2,.1);
+  step=(step+1)%notes.length;
+}
+function setMusic(on){
+  playing=on;
+  clearInterval(loop);
+  if(song){on?song.play().catch(()=>setMusic(false)):song.pause()}
+  else if(on){
+    ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+    ctx.resume();tick();loop=setInterval(tick,360);
+  }
+  $("music").classList.toggle("playing",on);
+  $("play").textContent=on?"⏸ Jeda musik":"▶ Putar musik";
+  $("fab").textContent=on?"⏸":"♫";
+}
+$("play").onclick=$("fab").onclick=()=>setMusic(!playing);
+
+$("go").onclick=()=>{
+  $("open").style.display="none";
+  $("story").style.display="block";
+  $("fab").style.display="block";
+  scrollTo(0,0);
+  drop(["♥","✿"],40);
+  setMusic(true);
+  watch();
+};
+let dodge=0;
+$("love").onclick=()=>{$("love").hidden=true;$("choices").hidden=false;drop(["♥"],25)};
+$("no").onclick=()=>{
+  dodge++;
+  $("no").style.transform=`translate(${dodge%2?60:-60}px,${dodge%3*18-18}px) scale(${Math.max(.6,1-dodge*.08)})`;
+  $("yes").style.transform=`scale(${Math.min(1.35,1+dodge*.07)})`;
+  $("answer").textContent=["Eh, salah pencet ya? 🥺","Coba pikir lagi…","Tombolnya aja nggak mau kamu pilih itu.","Yang merah lebih lucu, lho."][Math.min(dodge-1,3)];
+};
+$("yes").onclick=()=>{
+  $("choices").hidden=true;
+  $("answer").textContent=CONFIG.jawabanIya;
+  drop(["♥","💗","✿"],70);
+};
+$("party").onclick=()=>drop(["♥","■","●","▲"],80);
+$("again").onclick=()=>location.reload();
+</script>
+</body>
+</html>
